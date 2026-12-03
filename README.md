@@ -1,16 +1,18 @@
 # WDW Dining
 
-Five interactive planning tools for eating and drinking at Walt Disney World.
+Seven interactive planning tools for eating and drinking at Walt Disney World.
 Static HTML, no build step, no dependencies to install.
 
 | Page | What it does |
 |---|---|
-| `index.html` | Landing page and router between the five tools |
-| `atlas.html` | 134 restaurants plotted on food quality vs. immersion, each with a menu panel |
+| `index.html` | Landing page and router between the seven tools |
+| `atlas.html` | 140 restaurants plotted on food quality vs. immersion, each with a menu panel |
 | `value.html` | 88 quick-service counters scored against the dining plan break-even |
 | `quick-service.html` | The same counters with tunable alcohol and plant-based weights |
 | `snacks.html` | 112 snacks with a credit allocator and a trap list |
 | `drinking.html` | World Showcase drinking passport with standard-drink tracking (21+) |
+| `festival.html` | EPCOT Festival of the Holidays 2026: booths in walking order, tasting plan, Cookie Stroll, Candlelight schedule |
+| `log.html` | On-trip log of places and snacks with a running spend estimate and dining plan check |
 
 ## Deploying to GitHub Pages
 
@@ -59,6 +61,13 @@ with a comment above it explaining the fields:
 - `drinking.html` — `const ROUTE` — pavilions stored west to east and reversed on
   demand, with rest stops interleaved; each pour carries a price and an
   approximate US standard-drink count
+- `festival.html` — `const BOOTHS` and `const FEST` — booths in walking order and
+  every menu item with price, kind, flags and reviewer verdict. Seasonal: replace
+  both arrays and the `START`, `END` and `NARRATORS` constants each year.
+- `log.html` — `const CAT` — generated, not hand-edited: places come from the
+  atlas, snacks from the snack page, and priced festival items from the festival page. Re-run `add_log.py` after changing
+  either page so the log picks up the change. `const EST` holds the typical
+  per-person spend for each kind of place at each price band
 
 Adding a restaurant, a snack, or a pour means adding one object to the relevant
 array. Nothing else needs to change.
@@ -71,7 +80,13 @@ Data stays on the visitor's device. Nothing is sent anywhere and there is no
 analytics.
 
 Storage keys are namespaced `wdw-dining:` — `atlas-saved`, `snack-basket`,
-`qs-planned`, `qs-value-planned`, `epcot-passport`.
+`qs-planned`, `qs-value-planned`, `epcot-passport`, `trip-log`, `fest-2026`.
+
+The festival page writes into `trip-log` when you send a tasting plan, so the
+two pages share that key and its entry format.
+
+The trip log lives in one browser on one device and does not sync. Pick one
+phone as the log for the trip; the page has a Copy log as text button for backups.
 
 ## Caveats
 
@@ -90,4 +105,26 @@ dishes that were actually verified; entries without one render an explicit
 "no list on file" state. To add dishes to a restaurant, append a `menu` array
 to its object.
 
-Everything reflects July 2026.
+Everything reflects November 2026.
+
+## Changelog
+
+**November 30, 2026.** Added the Festival of the Holidays page and made
+festival items searchable in the Trip Log. `add_log.py` now builds both
+template pages and rewrites the nav on every page.
+
+**November 2026, later.** Added the Trip Log page. Replaced the favicon, whose
+three-circle shape read as a trademarked silhouette, with a star.
+
+**November 2026.** Prices raised to reflect Disney's October 6, 2026 increase:
+entree ceilings by the reported 6.6% entree average, snacks by the 10.4% snack
+average, beer by $0.75 and mixed drinks by $0.50, with individually verified
+prices used where available. Break-even page defaults to the 2027 Quick-Service
+plan ($62.78) with a toggle for 2026 ($60.50); snack credit value set to $7.25 on
+both credit pages. Atlas: Coral Reef, Yachtsman Steakhouse, and Turf Club marked
+reopened; Restaurant Marrakesh removed (closed since March 2020); added The Beak
+and Barrel, The Diamond Horseshoe Lounge, GEO-82, Wailulu Bar & Grill, 1900 Park
+Fare, The Cake Bake Shop, and Summer House on the Lake; character dining prices
+updated. Snack auto-fill now treats confirmed eligibility as a hard tier.
+
+**July 2026.** Initial release.
